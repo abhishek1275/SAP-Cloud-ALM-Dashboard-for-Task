@@ -1,0 +1,414 @@
+<mvc:View controllerName="com.demo.cloudalmdashboard.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:l="sap.ui.layout"
+    xmlns:viz="sap.viz.ui5.controls"
+    xmlns:viz.data="sap.viz.ui5.data"
+    xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds">
+
+    <Page id="page" title="{i18n>title}">
+
+    <content>
+
+            <l:Splitter id="_IDGenSplitter1" height="100%">
+
+                <!-- FILTER PANEL -->
+
+                <l:contentAreas>
+
+                    <VBox id="_IDGenVBox"
+                        width="300px"
+                        class="sapUiSmallMargin">
+
+                        <layoutData>
+                            <l:SplitterLayoutData
+                                size="25%"
+                                resizable="true"/>
+                        </layoutData>
+
+                        <Title id="_IDGenTitle" text="Filters" level="H4"/>
+
+                        <Label
+                            text="Type"
+                            class="sapUiSmallMarginTop"/>
+
+                        <ComboBox
+                            id="typeFilter"
+                            items="{filter>/types}">
+
+                            <core:Item
+                                xmlns:core="sap.ui.core"
+                                key="{filter>key}"
+                                text="{filter>text}"/>
+
+                        </ComboBox>
+
+                        <Label id="_IDGenLabel" text="Project"/>
+
+                        <ComboBox
+                            id="projectFilter"
+                            items="{filter>/projects}">
+                            <core:Item id="_IDGenItem"
+                                xmlns:core="sap.ui.core"
+                                key="{filter>key}"
+                                text="{filter>text}" />
+                        </ComboBox>
+
+                        <Label id="_IDGenLabel1"
+                            text="Workstream"
+                            class="sapUiSmallMarginTop"/>
+
+                        <ComboBox
+                            id="workstreamFilter"
+                            items="{filter>/workstreams}">
+                            <core:Item id="_IDGenItem1"
+                                xmlns:core="sap.ui.core"
+                                key="{filter>key}"
+                                text="{filter>text}" />
+                        </ComboBox>
+
+                        <Label id="_IDGenLabel2"
+                            text="Status"
+                            class="sapUiSmallMarginTop"/>
+
+                        <ComboBox
+                            id="statusFilter"
+                            items="{filter>/statuses}">
+                            <core:Item id="_IDGenItem2"
+                                xmlns:core="sap.ui.core"
+                                key="{filter>key}"
+                                text="{filter>text}" />
+                        </ComboBox>
+
+                        <Label id="_IDGenLabel3"
+                            text="Priority"
+                            class="sapUiSmallMarginTop"/>
+
+                        <ComboBox
+                            id="priorityFilter"
+                            items="{filter>/priorities}">
+                            <core:Item id="_IDGenItem3"
+                                xmlns:core="sap.ui.core"
+                                key="{filter>key}"
+                                text="{filter>text}" />
+                        </ComboBox>
+
+                        <Label id="_IDGenLabel4"
+                            text="Role"
+                            class="sapUiSmallMarginTop"/>
+
+                        <ComboBox
+                            id="roleFilter"
+                            items="{filter>/roles}">
+                            <core:Item id="_IDGenItem4"
+                                xmlns:core="sap.ui.core"
+                                key="{filter>key}"
+                                text="{filter>text}" />
+                        </ComboBox>
+
+                        <Label id="_IDGenLabel5"
+                            text="Search Task"
+                            class="sapUiSmallMarginTop"/>
+
+                        <SearchField
+                            id="searchTask"
+                            width="100%" />
+
+                        <Toolbar id="_IDGenToolbar"
+                            class="sapUiSmallMarginTop">
+
+                            <Button id="_IDGenButton"
+                                text="Go"
+                                type="Emphasized"
+                                press="onApplyFilters"/>
+
+                            <ToolbarSpacer id="_IDGenToolbarSpacer"/>
+
+                            <Button id="_IDGenButton1"
+                                text="Reset"
+                                press="onResetFilters"/>
+
+                        </Toolbar>
+
+                    </VBox>
+
+                    <!-- RIGHT CONTENT -->
+
+                    <VBox id="_IDGenVBox1" width="100%">
+
+                    <layoutData>
+                        <l:SplitterLayoutData
+                            size="75%"
+                            resizable="true"/>
+                    </layoutData>
+
+                       <!-- KPI SECTION -->
+
+<HBox
+    wrap="Wrap"
+    class="sapUiMediumMargin">
+
+    <HBox
+        class="kpiCard"
+        alignItems="Center">
+
+        <Avatar
+            displayShape="Circle"
+            backgroundColor="Accent6"
+            icon="sap-icon://task"/>
+
+        <VBox class="sapUiSmallMarginBegin">
+
+            <Title text="Tasks Created"/>
+
+            <Text
+                text="{dashboard>/taskCount}"
+                class="kpiNumber"/>
+
+        </VBox>
+
+    </HBox>
+
+    <HBox
+        class="kpiCard"
+        alignItems="Center">
+
+        <Avatar
+            displayShape="Circle"
+            backgroundColor="Positive"
+            icon="sap-icon://accept"/>
+
+        <VBox class="sapUiSmallMarginBegin">
+
+            <Title text="Open Tasks"/>
+
+            <Text
+                text="{dashboard>/openCount}"
+                class="kpiNumber"/>
+
+        </VBox>
+
+    </HBox>
+
+    <HBox
+        class="kpiCard"
+        alignItems="Center">
+
+        <Avatar
+            displayShape="Circle"
+            backgroundColor="Accent7"
+            icon="sap-icon://complete"/>
+
+        <VBox class="sapUiSmallMarginBegin">
+
+            <Title text="Completed Tasks"/>
+
+            <Text
+                text="{dashboard>/completedCount}"
+                class="kpiNumber"/>
+
+        </VBox>
+
+    </HBox>
+
+    <HBox
+        class="kpiCard"
+        alignItems="Center">
+
+        <Avatar
+            displayShape="Circle"
+            backgroundColor="Critical"
+            icon="sap-icon://lateness"/>
+
+        <VBox class="sapUiSmallMarginBegin">
+
+            <Title text="Overdue Tasks"/>
+
+            <Text
+                text="{dashboard>/overdueCount}"
+                class="kpiNumber"/>
+
+        </VBox>
+
+    </HBox>
+
+</HBox>
+
+                        <!-- CHART -->
+
+                        <Panel id="_IDGenPanel"
+                            headerText="Tasks by Workstream"
+                            class="sapUiSmallMargin">
+
+                            <viz:VizFrame
+                                id="workstreamChart"
+                                height="350px"
+                                vizType="bar">
+
+                                <viz:dataset>
+
+                                    <viz.data:FlattenedDataset id="_IDGenFlattenedDataset"
+                                        data="{chart>/data}">
+
+                                        <viz.data:dimensions>
+
+                                            <viz.data:DimensionDefinition id="_IDGenDimensionDefinition"
+                                                name="Workstream"
+                                                value="{chart>Workstream}" />
+
+                                        </viz.data:dimensions>
+
+                                        <viz.data:measures>
+
+                                            <viz.data:MeasureDefinition id="_IDGenMeasureDefinition"
+                                                name="Tasks"
+                                                value="{chart>Count}" />
+
+                                        </viz.data:measures>
+
+                                    </viz.data:FlattenedDataset>
+
+                                </viz:dataset>
+
+                                <viz:feeds>
+
+                                    <viz.feeds:FeedItem id="_IDGenFeedItem"
+                                        uid="valueAxis"
+                                        type="Measure"
+                                        values="Tasks"/>
+
+                                    <viz.feeds:FeedItem id="_IDGenFeedItem1"
+                                        uid="categoryAxis"
+                                        type="Dimension"
+                                        values="Workstream"/>
+
+                                </viz:feeds>
+
+                            </viz:VizFrame>
+
+                        </Panel>
+
+                        <!-- TABLE -->
+
+                        <Panel id="_IDGenPanel1"
+                            headerText="Task Details"
+                            class="sapUiSmallMargin">
+
+                            <headerToolbar>
+
+                                <OverflowToolbar>
+
+                                    <Title text="Task Details"/>
+
+                                    <ToolbarSpacer/>
+
+                                    <Button
+                                        icon="sap-icon://excel-attachment"
+                                        text="Export"
+                                        type="Emphasized"
+                                        press="onExportExcel"/>
+
+                                </OverflowToolbar>
+
+                            </headerToolbar>
+
+                            <Table
+                                id="taskTable"
+                                
+                                items="{local>/tasks}">
+
+                                <columns>
+
+                                    <Column id="_IDGenColumn">
+                                        <Text id="_IDGenText" text="Task ID"/>
+                                    </Column>
+
+                                    <Column id="_IDGenColumn1" minScreenWidth="Tablet">
+                                        <Text id="_IDGenText1" text="Title"/>
+                                    </Column>
+
+                                    <Column id="_IDGenColumn2">
+                                        <Text id="_IDGenText2" text="Project"/>
+                                    </Column>
+
+                                    <Column id="_IDGenColumn3">
+                                        <Text id="_IDGenText3" text="Workstream"/>
+                                    </Column>
+
+                                    <Column id="_IDGenColumn4">
+                                        <Text id="_IDGenText4" text="Role"/>
+                                    </Column>
+
+                                    <Column id="_IDGenColumn5">
+                                        <Text id="_IDGenText5" text="Priority"/>
+                                    </Column>
+
+                                    <Column id="_IDGenColumn6">
+                                        <Text id="_IDGenText6" text="Status"/>
+                                    </Column>
+
+                                    <Column id="_IDGenColumn7">
+                                        <Text id="_IDGenText7" text="Due Date"/>
+                                    </Column>
+
+                                </columns>
+
+                                <items>
+
+                                    <ColumnListItem id="_IDGenColumnListItem">
+
+                                        <cells>
+
+                                            <Text id="_IDGenText8" text="{local>TaskDisplayId}"/>
+
+                                            <Text id="_IDGenText9" text="{local>Title}"/>
+
+                                            <Text id="_IDGenText10" text="{local>ProjectName}"/>
+
+                                            <Text id="_IDGenText11" text="{local>Workstream}"/>
+
+                                            <Text id="_IDGenText12" text="{local>Role}"/>
+
+                                            <ObjectStatus
+                                                text="{local>Priority}"
+                                                state="{=
+                                                    ${local>Priority} === 'High'
+                                                    ? 'Error'
+                                                    : ${local>Priority} === 'Medium'
+                                                    ? 'Warning'
+                                                    : 'Success'
+                                                }"/>
+
+                                            <ObjectStatus
+                                                text="{local>StatusText}"
+                                                state="{=
+                                                    ${local>StatusText} === 'Open'
+                                                    ? 'Warning'
+                                                    : ${local>StatusText} === 'Completed'
+                                                    ? 'Success'
+                                                    : 'Information'
+                                             }"/>
+
+                                            <Text id="_IDGenText13" text="{local>DueDate}"/>
+
+                                        </cells>
+
+                                    </ColumnListItem>
+
+                                </items>
+
+                            </Table>
+
+                        </Panel>
+
+                    </VBox>
+
+                </l:contentAreas>
+
+            </l:Splitter>
+
+        </content>
+
+    </Page>
+</mvc:View>

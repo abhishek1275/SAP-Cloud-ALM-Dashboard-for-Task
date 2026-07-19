@@ -1,0 +1,33 @@
+{
+  "name": "cloudalm-cap",
+  "version": "1.0.0",
+  "dependencies": {
+    "@sap-cloud-sdk/connectivity": "^4.7.0",
+    "@sap-cloud-sdk/http-client": "^4.7.0",
+    "@sap-cloud-sdk/resilience": "^4.7.0",
+    "@sap/cds": "^9"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2.4",
+    "cds-plugin-ui5": "^0.13.0"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch-cloudalmdashboard": "cds watch --open com.demo.cloudalmdashboard/index.html?sap-ui-xx-viewCache=false --livereload false"
+  },
+  "private": true,
+  "cds": {
+    "requires": {
+      "sap_cloudalm_test_api": {
+        "kind": "rest",
+        "credentials": {
+          "destination": "sap_cloudalm_test_api"
+        }
+      },
+      "destinations": true
+    }
+  },
+  "workspaces": [
+    "app/*"
+  ]
+}
